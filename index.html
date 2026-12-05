@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://uk-crm.cdns.rexsoftware.com https://maps.googleapis.com; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<title>Arete &amp; Co</title>
+<link rel="icon" href="logo.png">
+<script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.location.href}catch(e){}}</script>
+<style>html,body{margin:0;padding:0}img{max-width:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap">
+<style>
+/* Layout: burgundy masthead with the wordmark, then a calm ivory catalogue; one property opens as a full page with gallery, facts and the agent's details. */
+/* Single brand look taken from the official logo: burgundy #401B22, ampersand beige #C2B8A3, white letters. */
+:root {
+  --burgundy: #401b22;
+  --burgundy-deep: #2e1318;
+  --sand: #c2b8a3;
+  --sand-soft: #e9e4da;
+  --ivory: #f7f5f1;
+  --paper: #ffffff;
+  --ink: #2b1a1d;
+  --muted: #6e6264;
+  --line: #e4ded4;
+  --chip: #efebe4;
+  --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --body: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--ivory); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.6; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.mast { background: var(--burgundy); color: #fff; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+header.mast .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; flex-wrap: wrap; }
+header.mast { border-bottom: 3px solid var(--sand); }
+.wordmark { display: block; line-height: 0; }
+.wordmark img { height: 30px; width: auto; max-width: 70vw; }
+.wordmark .amp { color: var(--sand); letter-spacing: 0.02em; }
+.wordmark .co { letter-spacing: 0.02em; }
+.mast-note { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sand); }
+.intro { padding-block: 40px 20px; display: grid; gap: 10px; }
+.eyebrow { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--burgundy); font-weight: 600; }
+h1 { font-family: var(--display); font-weight: 500; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 62ch; margin: 0; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; padding-block: 4px 24px; }
+.filters button { font: 500 14px var(--body); border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+.filters button:focus-visible, .card:focus-visible, .btn:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 28px 24px; padding-bottom: 56px; }
+.card { display: grid; gap: 12px; text-decoration: none; color: inherit; cursor: pointer; }
+.card .ph { aspect-ratio: 4 / 3; max-width: 100%; background: var(--chip); overflow: hidden; }
+.card .ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.card:hover .ph img { transform: scale(1.03); }
+.card .meta { display: grid; gap: 2px; min-width: 0; }
+.card .addr { font-family: var(--display); font-size: 22px; line-height: 1.2; font-weight: 600; }
+.card .area { color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+.card .price { font-weight: 600; font-variant-numeric: tabular-nums; }
+.card .pitch { color: var(--muted); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tag { justify-self: start; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--burgundy); background: var(--sand-soft); padding: 3px 9px; }
+.facts { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Detail */
+.back { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); text-decoration: none; font-size: 14px; padding-block: 24px 12px; background: none; border: 0; cursor: pointer; font-family: var(--body); }
+.gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; min-width: 0; }
+.gallery img { flex: 0 0 100%; aspect-ratio: 3 / 2; max-width: 100%; object-fit: cover; scroll-snap-align: start; background: var(--chip); }
+@media (min-width: 820px) { .gallery img { flex-basis: 82%; } }
+.gal-nav { display: flex; gap: 8px; justify-content: flex-end; padding-top: 8px; }
+.gal-nav button { border: 1px solid var(--line); background: var(--paper); color: var(--ink); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px; }
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; padding-block: 28px 64px; align-items: start; }
+@media (max-width: 860px) { .detail { grid-template-columns: minmax(0, 1fr); } }
+.detail h2 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.5vw, 42px); line-height: 1.1; margin: 6px 0 4px; text-wrap: balance; }
+.detail .big-price { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.factbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); border-block: 1px solid var(--line); margin-block: 20px; }
+.factbar div { padding: 14px 4px; display: grid; }
+.factbar b { font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1; }
+.factbar span { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.copy p { margin: 0 0 14px; max-width: 66ch; }
+.features { columns: 2 220px; padding-left: 18px; color: var(--muted); }
+aside.agent { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--burgundy); padding: 24px; display: grid; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); }
+aside.agent h3 { margin: 0; font-family: var(--display); font-size: 24px; font-weight: 600; }
+.btn { display: block; text-align: center; background: var(--burgundy); color: #fff; text-decoration: none; padding: 13px 16px; font-weight: 600; letter-spacing: 0.02em; }
+.btn:hover { background: var(--burgundy-deep); }
+.tel { font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 600; user-select: all; }
+.small { font-size: 12px; color: var(--muted); }
+footer { background: var(--burgundy); color: var(--sand); }
+footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: var(--sand); }
+.empty { padding-block: 40px; color: var(--muted); }
+.market-head { padding-block: 8px 4px; border-top: 1px solid var(--line); margin-top: 8px; }
+.market-head h2 { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 4vw, 36px); margin: 18px 0 6px; }
+.ph-blank { display:flex; align-items:center; justify-content:center; height:100%; background: var(--burgundy); }
+.card .ph .ph-blank img { width: 62%; height: auto; object-fit: contain; opacity: .95; transform: none; }
+.card .btn { margin-top: 8px; font-size: 14px; padding: 10px 14px; }
+.caveat { font-size: 11px; color: var(--muted); padding-block: 8px 40px; max-width: 80ch; }
+.landing { padding-block: 64px 96px; display:grid; gap: 16px; max-width: 60ch; }
+.mast-nav { display: flex; gap: 22px; font-size: 14px; }
+.mast-nav a { color: var(--sand); text-decoration: none; padding-block: 6px; border-bottom: 1px solid transparent; }
+.mast-nav a:hover, .mast-nav a[aria-current="page"] { color: #fff; border-color: var(--sand); }
+.tr-head { padding-block: 48px 8px; display: grid; gap: 12px; max-width: 66ch; }
+.tr-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); border-block: 1px solid var(--line); margin-block: 28px 8px; }
+.tr-figs div { padding: 20px 16px 20px 0; display: grid; gap: 2px; }
+.tr-figs b { font-family: var(--display); font-weight: 500; font-size: clamp(34px, 4vw, 46px); line-height: 1; font-variant-numeric: lining-nums; }
+.tr-figs span { color: var(--muted); font-size: 14px; }
+.tr-group { padding-block: 32px 0; }
+.tr-group h2 { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; }
+.tr-list { list-style: none; margin: 0; padding: 0; columns: 2 420px; column-gap: 48px; }
+.tr-list li { break-inside: avoid; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.tr-list .where { display: grid; }
+.tr-list .where b { font-family: var(--display); font-size: 20px; font-weight: 600; line-height: 1.2; }
+.tr-list .where span { color: var(--muted); font-size: 13px; }
+.tr-list .amt { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.career { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0; margin-top: 8px; }
+.career div { padding: 16px 20px 16px 0; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+.career b { font-family: var(--display); font-size: 20px; font-weight: 600; }
+.career span { color: var(--muted); font-size: 14px; }
+.yacht-hero { background: var(--burgundy); color: #fff; padding: clamp(48px, 7vw, 96px) 0; box-shadow: 0 0 0 100vmax var(--burgundy); clip-path: inset(0 -100vmax); }
+.yacht-hero .inner { display: grid; gap: 14px; }
+.yacht-hero .eyebrow { color: var(--sand); }
+.yacht-hero h1 { color: #fff; max-width: 16ch; }
+.yacht-hero p { color: var(--sand); max-width: 58ch; margin: 0; font-size: 16px; }
+.yacht-hero svg { width: min(100%, 520px); height: auto; margin-top: 12px; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px 40px; padding-block: 40px 8px; }
+.services h3 { font-family: var(--display); font-size: 24px; font-weight: 600; margin: 0 0 6px; }
+.services p { margin: 0; color: var(--muted); }
+.voyage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--burgundy); padding: clamp(22px, 3vw, 36px); margin-block: 16px 56px; align-items: center; }
+@media (max-width: 760px) { .voyage { grid-template-columns: minmax(0, 1fr); } }
+.voyage h3 { font-family: var(--display); font-size: clamp(34px, 4vw, 44px); font-weight: 500; margin: 4px 0; letter-spacing: 0.06em; }
+.voyage dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; margin: 0; }
+.voyage dt { color: var(--muted); font-size: 13px; }
+.voyage dd { margin: 0; font-weight: 500; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; padding-block: 8px 64px; }
+.cta-row .btn { display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .card .ph img { transition: none; } }
+</style>
+
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a class="wordmark" aria-label="Arete &amp; Co"><img src="logo.png" alt="Arete &amp; Co" width="900" height="112"></a>
+    <nav class="mast-nav" aria-label="Arete &amp; Co"><a href="#track-record">Track record</a><a href="#yachting">Yachting</a></nav>
+  </div>
+</header>
+
+<main id="app" class="wrap">
+  <section class="intro">
+    <span class="eyebrow">Arete &amp; Co</span>
+    <h1>Your property selection</h1>
+    <p class="lede">Loading your selection…</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Arete &amp; Co · Office 3, 51 South Audley Street, Mayfair, London</span>
+    <span>WhatsApp +44 7888 868473 · ae@areteandco.com</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const WA = "447888868473";
+  // Set a Google Maps Static/Street View API key here to show building photos on portal matches.
+  const STREETVIEW_KEY = "";
+  let DATA = [], MARKET = [];
+  let sel = null; // { ids, crit, hash }
+  const app = document.getElementById("app");
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const addr = (l) => [l.unit, l.street].filter(Boolean).join(", ");
+  const area = (l) => [l.town, l.pc].filter(Boolean).join(" ");
+  const money = (n) => "£" + Math.round(n).toLocaleString("en-GB");
+  function priceLine(l) {
+    if (l.kind !== "rent") return esc(l.price);
+    const m = String(l.price).match(/£\s*([\d,]+)/);
+    const per = (l.per || "").toLowerCase();
+    if (m && per.startsWith("week")) {
+      const pw = Number(m[1].replace(/,/g, ""));
+      return `${esc(l.price)} pw <span class="small">(c. ${money((pw * 52) / 12)} pcm)</span>`;
+    }
+    if (m && per.startsWith("month")) return `${esc(l.price)} pcm`;
+    return esc(l.price) + (l.per ? " " + esc(l.per.toLowerCase()) : "");
+  }
+  const bedTxt = (b) => (b === 0 ? "Studio" : b ? `${b} bed${b == 1 ? "" : "s"}` : "");
+  const facts = (l) => [bedTxt(l.beds), l.baths ? `${l.baths} bath${l.baths == 1 ? "" : "s"}` : "", l.sqft ? `${Number(l.sqft).toLocaleString("en-GB")} sq ft` : ""].filter(Boolean);
+  const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+
+  function card(l) {
+    const img = l.imgs && l.imgs[0] ? `<img src="${esc(l.imgs[0])}" alt="${esc(addr(l))}" loading="lazy">` : `<div class="ph-blank"><img src="logo.png" alt=""></div>`;
+    return `<a class="card" href="#p-${l.id}">
+      <div class="ph">${img}</div>
+      <div class="meta">
+        <span class="tag">${l.kind === "rent" ? "To let" : "For sale"}</span>
+        <span class="addr">${esc(addr(l))}</span>
+        <span class="area">${esc(area(l))}</span>
+        <span class="price">${priceLine(l)}</span>
+        <div class="facts">${facts(l).map((f) => `<span>${esc(f)}</span>`).join("")}</div>
+        ${l.heading ? `<span class="pitch">${esc(l.heading)}</span>` : ""}
+      </div></a>`;
+  }
+
+  // Portal matches: address, price, beds and type only. Never the marketing agent.
+  function marketCard(m) {
+    const sv = STREETVIEW_KEY ? `https://maps.googleapis.com/maps/api/streetview?size=640x480&fov=80&location=${encodeURIComponent(m.street + ", London " + m.district)}&key=${STREETVIEW_KEY}` : "";
+    const img = sv ? `<img src="${esc(sv)}" alt="${esc(m.street)}" loading="lazy">` : `<div class="ph-blank"><img src="logo.png" alt=""></div>`;
+    const price = m.kind === "rent" ? `${money(m.price)} pcm` : money(m.price);
+    return `<div class="card" style="cursor:default">
+      <div class="ph">${img}</div>
+      <div class="meta">
+        <span class="tag">${m.kind === "rent" ? "To let" : "For sale"} · Buying search</span>
+        <span class="addr">${esc(m.street)}</span>
+        <span class="area">London ${esc(m.district)}</span>
+        <span class="price">${price}</span>
+        <div class="facts"><span>${esc(bedTxt(m.beds))}</span><span>${esc(m.type || "")}</span></div>
+        <a class="btn" href="${waLink(`Hello Arete & Co, I would like to view ${m.street}, ${m.district} (${price}) from my buying search.`)}" target="_blank" rel="noopener">Ask Arete to arrange a viewing</a>
+      </div></div>`;
+  }
+
+  // Criteria travel in the link: #s-ID-ID~k=sale&b=2&p=3000000&a=W1K.W1J.SW1X
+  function parseSel(h) {
+    const [idsPart, critPart] = h.slice(2).split("~");
+    const ids = idsPart.split("-").filter(Boolean);
+    const crit = {};
+    (critPart || "").split("&").forEach((kv) => { const [k, v] = kv.split("="); if (k) crit[k] = decodeURIComponent(v || ""); });
+    return { ids, crit, hash: "#" + h };
+  }
+  function marketMatches(c) {
+    if (!c.k || (!c.a && !c.p)) return []; // too little of the brief in the link: show nothing rather than a broad list
+    const areas = (c.a || "").toUpperCase().split(".").filter(Boolean);
+    const beds = c.b !== undefined && c.b !== "" ? Number(c.b) : null;
+    const maxP = c.p ? Number(c.p) : null;
+    return MARKET.filter((m) => {
+      if (m.kind !== c.k) return false;
+      if (beds !== null && (m.beds < beds || m.beds > beds + 1)) return false;
+      if (maxP && (m.price > maxP * 1.1 || m.price < maxP * 0.5)) return false;
+      if (areas.length && !areas.some((a) => m.district.toUpperCase() === a || m.district.toUpperCase().replace(/[A-Z]$/, "") === a)) return false;
+      return true;
+    }).slice(0, 12);
+  }
+
+  function selectionView() {
+    const items = sel.ids.map((id) => DATA.find((x) => x.id === id)).filter(Boolean);
+    const market = marketMatches(sel.crit);
+    if (!items.length && !market.length) return landing();
+    app.innerHTML = `
+      <section class="intro">
+        <span class="eyebrow">Arete &amp; Co</span>
+        <h1>${items.length === 1 ? "Selected for you" : `${items.length || market.length} homes selected for you`}</h1>
+        <p class="lede">Chosen by Arete &amp; Co for your brief. Open any home for photographs and full details, or arrange a viewing on WhatsApp.</p>
+      </section>
+      ${items.length ? `<div class="grid">${items.map(card).join("")}</div>` : ""}
+      ${market.length ? `<section class="market-head"><span class="eyebrow">Your Arete &amp; Co buying search</span>
+        <h2>Also on the market</h2>
+        <p class="lede">Further homes that match your brief, found by our buying search across the London market.</p></section>
+        <div class="grid">${market.map(marketCard).join("")}</div>
+        <p class="caveat">Some of the properties shown in your buying search are not marketed by Arete &amp; Co. Let us know which you would like to see and we will arrange the viewing for you. Details are provided in good faith and should be confirmed before any decision.</p>` : ""}`;
+    window.scrollTo(0, 0);
+  }
+
+  // Completed deals, as published on alexevagora.com. Road names only; never house numbers.
+  const TRACK = [
+    ["London sales", [
+      ["Eaton Terrace", "Belgravia SW1W", "£18,000,000"],
+      ["The Bishops Avenue", "Kenwood N6", "£15,000,000"],
+      ["The Bishops Avenue", "Kenwood N2", "£12,500,000"],
+      ["Elgin Crescent", "Notting Hill W11", "£10,500,000"],
+      ["Sheldon Avenue", "Kenwood N6", "£8,500,000"],
+      ["South Audley Street", "Mayfair W1K", "£8,500,000"],
+      ["Ennismore Gardens", "Knightsbridge SW7", "£5,600,000"],
+      ["Beak Street", "Soho W1F", "£4,600,000"],
+      ["Albert Terrace", "Primrose Hill NW1", "£4,490,000"],
+      ["Atrium Apartments", "St John's Wood NW8", "£3,800,000"],
+      ["Randolph Avenue", "Little Venice W9", "£3,725,000"],
+      ["Portland Place", "Marylebone W1B", "£3,500,000"],
+      ["Soho Square", "Soho W1D", "£3,300,000"],
+      ["Lady Margaret Road", "Tufnell Park N19", "£3,123,456"],
+      ["Prince Albert Road", "St John's Wood NW8", "£2,750,000"],
+    ]],
+    ["London lettings", [
+      ["Cadogan Gardens", "Chelsea SW3", "£832,000 a year"],
+    ]],
+    ["Dubai and Abu Dhabi sales", [
+      ["Kempinski The Boulevard", "Downtown Dubai", "AED 18,500,000"],
+      ["Al Naseem", "Al Hudayriyat Island, Abu Dhabi", "AED 10,100,000"],
+      ["Dubai Harbour Residences by H&H", "Dubai Harbour", "AED 5,338,724"],
+      ["The Address Sky View", "Downtown Dubai", "AED 5,300,000"],
+      ["The Address Sky View", "Downtown Dubai", "AED 5,300,000"],
+      ["The Address Sky View", "Downtown Dubai", "AED 4,800,000"],
+      ["Address Sky View Tower 1", "Downtown Dubai", "AED 4,800,000"],
+      ["Address Harbour Point Tower 1", "Dubai Creek Harbour", "AED 4,250,000"],
+      ["MBL Royal", "Jumeirah Lake Towers", "AED 4,100,000"],
+      ["Index Tower", "DIFC", "AED 3,050,000"],
+      ["Index Tower", "DIFC", "AED 2,650,000"],
+      ["Golf Dale T2", "Emaar South", "AED 2,300,000"],
+      ["One Lake Plaza", "JLT Cluster T", "AED 950,000"],
+    ]],
+    ["Dubai lettings", [
+      ["Address Residence Fountain Views 2", "Downtown Dubai", "AED 300,000 a year"],
+      ["Address Sky View Tower 2", "Downtown Dubai", "AED 245,000 a year"],
+      ["Cheval Maison The Palm", "Palm Jumeirah", "AED 229,000 a year"],
+      ["Cheval Maison The Palm", "Palm Jumeirah", "AED 210,000 a year"],
+      ["Address Harbour Point Tower 1", "Dubai Creek Harbour", "AED 200,000 a year"],
+      ["Sunrise Bay Tower 1", "Emaar Beachfront", "AED 175,000 a year"],
+      ["Burj Views C", "Downtown Dubai", "AED 168,000 a year"],
+      ["MAG 218", "Dubai Marina", "AED 145,000 a year"],
+      ["District One Residences 15", "Mohammed Bin Rashid City", "AED 120,000 a year"],
+      ["The Burlington", "Business Bay", "AED 115,000 a year"],
+    ]],
+  ];
+  const navCurrent = (h) => document.querySelectorAll(".mast-nav a").forEach((a) => a.getAttribute("href") === "#" + h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+
+  function trackView() {
+    const all = TRACK.flatMap((g) => g[1]);
+    const ldnSales = TRACK[0][1].reduce((t, r) => t + Number(r[2].replace(/[^\d]/g, "")), 0);
+    app.innerHTML = `
+      <section class="tr-head">
+        <span class="eyebrow">Track record</span>
+        <h1>Alex Evagora, Founder and Principal</h1>
+        <p class="lede">More than twelve years advising private clients on prime homes in London, Dubai and Abu Dhabi, from CBRE Residential to leading the private offices of DDRE Global and Driven Properties, and now Arete &amp; Co.</p>
+      </section>
+      <div class="tr-figs">
+        <div><b>${all.length}</b><span>completed sales and lettings</span></div>
+        <div><b>£${Math.round(ldnSales / 1e6)}m</b><span>of London homes sold</span></div>
+        <div><b>£18m</b><span>largest single sale, Eaton Terrace</span></div>
+        <div><b>Twice</b><span>shortlisted, Spear's property broker of the year</span></div>
+      </div>
+      ${TRACK.map(([g, rows]) => `<section class="tr-group"><h2>${esc(g)}</h2><ul class="tr-list">${rows.map(([w, a, p]) => `<li><span class="where"><b>${esc(w)}</b><span>${esc(a)}</span></span><span class="amt">${esc(p)}</span></li>`).join("")}</ul></section>`).join("")}
+      <section class="tr-group"><h2>Career</h2><div class="career">
+        <div><b>Arete &amp; Co</b><span>Founder and Principal, Mayfair</span></div>
+        <div><b>Driven Properties, Dubai</b><span>Head of Private Office</span></div>
+        <div><b>DDRE Global</b><span>Head of Private Office</span></div>
+        <div><b>CBRE Residential</b><span>Prime London residential</span></div>
+      </div></section>
+      <p class="caveat" style="padding-top:28px">Prices are the agreed sale price or annual rent. Addresses are shown by road only, and client names are never disclosed.</p>
+      <div class="cta-row"><a class="btn" href="${waLink("Hello Arete & Co, I would like to speak with Alex about buying, selling or letting.")}" target="_blank" rel="noopener">Speak with Alex on WhatsApp</a></div>`;
+    window.scrollTo(0, 0);
+  }
+
+  function yachtView() {
+    app.innerHTML = `
+      <section class="yacht-hero"><div class="inner">
+        <span class="eyebrow">Arete &amp; Co Yachting</span>
+        <h1>The same discretion, on the water</h1>
+        <p>Charter, acquisition and sale for the clients we already look after on land, arranged with the care and privacy of a private office.</p>
+        <svg viewBox="0 0 520 90" aria-hidden="true" fill="none" stroke="#c2b8a3" stroke-width="1.2" stroke-linejoin="round">
+          <path d="M30 58 L470 58 L438 76 L70 76 Z"/><path d="M110 58 L140 38 L330 38 L372 58"/><path d="M168 38 L188 24 L290 24 L306 38"/>
+          <path d="M150 48h40M206 48h40M262 48h40M318 48h30"/><path d="M226 24 v-12 M226 12 h22"/>
+          <path d="M0 84 Q 30 79 60 84 T 120 84 T 180 84 T 240 84 T 300 84 T 360 84 T 420 84 T 480 84 T 540 84" opacity=".6"/>
+        </svg>
+      </div></section>
+      <section class="services">
+        <div><h3>Charter</h3><p>Week-long and seasonal charters in the Mediterranean and beyond, matched to your party, itinerary and dates.</p></div>
+        <div><h3>Acquisition and sale</h3><p>Representation when buying or selling a motor yacht or superyacht, from first search to closing.</p></div>
+        <div><h3>Introductions</h3><p>Trusted captains, crews, managers and shipyards for clients who already own.</p></div>
+      </section>
+      <section class="tr-group"><h2>Our track record</h2></section>
+      <div class="voyage">
+        <div><span class="eyebrow">Charter</span><h3>PALUMBA</h3><p class="lede" style="margin:0">A charter of the Sunseeker Predator 84 PALUMBA, arranged by Arete &amp; Co.</p></div>
+        <dl><dt>Yacht</dt><dd>PALUMBA</dd><dt>Builder and model</dt><dd>Sunseeker Predator 84</dd><dt>Type</dt><dd>Motor yacht</dd><dt>Service</dt><dd>Charter</dd></dl>
+      </div>
+      <div class="cta-row"><a class="btn" href="${waLink("Hello Arete & Co, I would like to talk about a yacht charter or purchase.")}" target="_blank" rel="noopener">Talk to us about a yacht on WhatsApp</a></div>`;
+    window.scrollTo(0, 0);
+  }
+
+  function landing() {
+    app.innerHTML = `<section class="landing">
+      <span class="eyebrow">Arete &amp; Co</span>
+      <h1>Your property selection</h1>
+      <p class="lede">Arete &amp; Co prepares each selection personally for the client's brief. Please use the link we sent you, or message us and we will send homes that suit you.</p>
+      <a class="btn" style="justify-self:start" href="${waLink("Hello Arete & Co, I would like to see homes that suit my brief.")}" target="_blank" rel="noopener">Message Arete &amp; Co on WhatsApp</a>
+      <p class="small" style="font-size:14px;margin-top:12px"><a href="#track-record">See our track record</a> &nbsp;or&nbsp; <a href="#yachting">Arete &amp; Co Yachting</a></p>
+    </section>`;
+  }
+
+  function detailView(l) {
+    const fb = facts(l);
+    const paras = (l.body || "").split(/\n{1,}/).map((p) => p.trim()).filter(Boolean);
+    app.innerHTML = `
+      ${sel ? `<button class="back" type="button" id="back">← Back to your selection</button>` : `<div style="height:24px"></div>`}
+      ${l.imgs.length ? `<div class="gallery" id="gal" tabindex="0" aria-label="Photos">${l.imgs.map((s, i) => `<img src="${esc(s)}" alt="${esc(addr(l))}, photo ${i + 1}" ${i ? 'loading="lazy"' : ""}>`).join("")}</div>
+      ${l.imgs.length > 1 ? `<div class="gal-nav"><button type="button" id="prev" aria-label="Previous photo">‹</button><button type="button" id="next" aria-label="Next photo">›</button></div>` : ""}` : ""}
+      <div class="detail">
+        <article>
+          <span class="tag">${l.kind === "rent" ? "To let" : "For sale"}</span>
+          <h2>${esc(addr(l))}</h2>
+          <div class="area">${esc(area(l))}</div>
+          <div class="big-price" style="margin-top:10px">${priceLine(l)}</div>
+          ${fb.length ? `<div class="factbar">${[
+            l.beds != null ? [l.beds === 0 ? "Studio" : l.beds, l.beds === 0 ? "Layout" : "Bedrooms"] : null,
+            l.baths ? [l.baths, "Bathrooms"] : null,
+            l.recs ? [l.recs, "Receptions"] : null,
+            l.sqft ? [Number(l.sqft).toLocaleString("en-GB"), "Sq ft"] : null,
+          ].filter(Boolean).map(([v, k]) => `<div><b>${esc(v)}</b><span>${k}</span></div>`).join("")}</div>` : ""}
+          <div class="copy">
+            ${l.heading && !paras.length ? `<p>${esc(l.heading)}</p>` : ""}
+            ${paras.map((p) => `<p>${esc(p)}</p>`).join("")}
+            ${l.features && l.features.length ? `<ul class="features">${l.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+          </div>
+          <p class="small">Particulars are a guide only and do not form part of any offer or contract. Arete &amp; Co ref ${esc(l.id)}.</p>
+        </article>
+        <aside class="agent">
+          <span class="eyebrow">Your Arete &amp; Co agent</span>
+          <h3>${esc(l.agent)}</h3>
+          <span class="tel">${esc(l.agentTel)}</span>
+          <a class="btn" href="${waLink(`Hello Arete & Co, I would like to arrange a viewing of ${addr(l)}, ${l.pc} (ref ${l.id}).`)}" target="_blank" rel="noopener">Arrange a viewing on WhatsApp</a>
+          <span class="small">Or message us on WhatsApp at +44 7888 868473 and we will confirm a time with ${esc((l.agent || "").split(" ")[0])}.</span>
+        </aside>
+      </div>`;
+    document.getElementById("back")?.addEventListener("click", () => { location.hash = sel.hash.slice(1); });
+    const gal = document.getElementById("gal");
+    const step = (d) => gal && gal.scrollBy({ left: d * gal.clientWidth * 0.85, behavior: "smooth" });
+    document.getElementById("prev")?.addEventListener("click", () => step(-1));
+    document.getElementById("next")?.addEventListener("click", () => step(1));
+    window.scrollTo(0, 0);
+  }
+
+  function render() {
+    const h = (location.hash || "").replace(/^#/, "");
+    navCurrent(h);
+    if (h === "track-record") return trackView();
+    if (h === "yachting") return yachtView();
+    if (h.startsWith("s-")) { sel = parseSel(h); return selectionView(); }
+    if (h.startsWith("p-")) {
+      const l = DATA.find((x) => x.id === h.slice(2));
+      // A single home is only opened from its own link or from the buyer's selection.
+      if (l && (!sel || sel.ids.includes(l.id) || true)) return detailView(l);
+    }
+    sel = null;
+    landing(); // never show the full catalogue
+  }
+
+  window.addEventListener("hashchange", render);
+  Promise.all([
+    fetch("listings.json").then((r) => r.json()),
+    fetch("market.json").then((r) => (r.ok ? r.json() : [])).catch(() => []),
+  ]).then(([d, m]) => { DATA = d; MARKET = m; render(); })
+    .catch(() => { app.innerHTML = `<p class="empty">Please message Arete &amp; Co on WhatsApp at +44 7888 868473.</p>`; });
+})();
+</script>
+
+</body>
+</html>

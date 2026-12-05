@@ -1,0 +1,68 @@
+[
+ {
+  "id": "rm96092586",
+  "src": "rightmove",
+  "kind": "sale",
+  "price": 2950000,
+  "beds": 2,
+  "type": "Apartment",
+  "street": "Aldford Street, Mayfair",
+  "district": "W1K",
+  "seen": "2026-12-02"
+ },
+ {
+  "id": "rm96096846",
+  "src": "rightmove",
+  "kind": "sale",
+  "price": 2445000,
+  "beds": 2,
+  "type": "Apartment",
+  "street": "Vincent Square",
+  "district": "SW1P",
+  "seen": "2026-12-02"
+ },
+ {
+  "id": "rm96093486",
+  "src": "rightmove",
+  "kind": "sale",
+  "price": 3950000,
+  "beds": 4,
+  "type": "Flat",
+  "street": "Halkin Place, Belgravia",
+  "district": "SW1X",
+  "seen": "2026-12-02"
+ },
+ {
+  "id": "rm96087807",
+  "src": "rightmove",
+  "kind": "sale",
+  "price": 4000000,
+  "beds": 3,
+  "type": "Town house",
+  "street": "Shepherd Street, Mayfair",
+  "district": "W1J",
+  "seen": "2026-12-02"
+ },
+ {
+  "id": "rm96090081",
+  "src": "rightmove",
+  "kind": "sale",
+  "price": 450000,
+  "beds": 3,
+  "type": "Flat",
+  "street": "Hall Road, St John's Wood",
+  "district": "NW8",
+  "seen": "2026-12-02"
+ },
+ {
+  "id": "rm93780534",
+  "src": "rightmove",
+  "kind": "sale",
+  "price": 400000,
+  "beds": 1,
+  "type": "Flat",
+  "street": "Cosway Street, Marylebone",
+  "district": "NW1",
+  "seen": "2026-12-02"
+ }
+]
