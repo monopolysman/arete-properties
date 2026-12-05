@@ -7,7 +7,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://uk-crm.cdns.rexsoftware.com; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Arete &amp; Co</title>
-<link rel="icon" href="logo.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#401C22">
 <script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.location.href}catch(e){}}</script>
 <style>
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format("woff2")}
@@ -171,7 +175,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
   <div class="wrap">
     <span>Arete &amp; Co · Office 3, 51 South Audley Street, Mayfair, London</span>
     <span>WhatsApp +44 7888 868473 · ae@areteandco.com</span>
-    <span style="flex-basis:100%;font-size:12px;opacity:.85">Arete &amp; Co is a trading name of Arete RE London Limited, registered in England and Wales, company number 17017938. Registered office: 51 South Audley Street, Mayfair, London W1K 2AA. <a href="https://www.areteandco.com/legal.html" style="color:inherit">Legal and fees</a> · <a href="https://www.areteandco.com/legal.html#tenant-fees" style="color:inherit">Tenant fees</a> · <a href="https://www.areteandco.com/legal.html#privacy" style="color:inherit">Privacy</a> · <a href="https://www.areteandco.com/legal.html#complaints" style="color:inherit">Complaints</a></span>
+    <span style="flex-basis:100%;font-size:12px;opacity:.85">Arete &amp; Co is a trading name of Arete RE London Limited, registered in England and Wales, company number 17017938. Registered office: 51 South Audley Street, Mayfair, London W1K 2AA. VAT GB 514 9232 02. Member of the Property Redress Scheme (PRS057916) and UKALA (24877), with client money protection: <a href="https://www.areteandco.com/ukala-cmp-certificate.pdf" style="color:inherit">certificate</a>. ICO ZC139482. HMRC AML supervision XFML00000220576. <a href="https://www.areteandco.com/legal.html" style="color:inherit">Legal and fees</a> · <a href="https://www.areteandco.com/legal.html#tenant-fees" style="color:inherit">Tenant fees</a> · <a href="https://www.areteandco.com/legal.html#privacy" style="color:inherit">Privacy</a> · <a href="https://www.areteandco.com/legal.html#complaints" style="color:inherit">Complaints</a></span>
   </div>
 </footer>
 
@@ -420,6 +424,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
             l.baths ? [l.baths, "Bathrooms"] : null,
             l.recs ? [l.recs, "Receptions"] : null,
             l.sqft ? [Number(l.sqft).toLocaleString("en-GB"), "Sq ft"] : null,
+            l.ctax ? [l.ctax, "Council tax band"] : null,
           ].filter(Boolean).map(([v, k]) => `<div><b>${esc(v)}</b><span>${k}</span></div>`).join("")}</div>` : ""}
           <div class="copy">
             ${l.heading && !paras.length ? `<p>${esc(l.heading)}</p>` : ""}
@@ -427,7 +432,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
             ${l.features && l.features.length ? `<ul class="features">${l.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
           </div>
           ${rentNote(l)}
-          <p class="small">Particulars are a guide only and do not form part of any offer or contract. Arete &amp; Co ref ${esc(l.id)}. <a href="https://www.areteandco.com/legal.html#listings">Material information</a></p>
+          <p class="small">Council tax band: ${l.ctax ? esc(l.ctax) + " (Valuation Office Agency)" : "available on request"}. Particulars are a guide only and do not form part of any offer or contract. Arete &amp; Co ref ${esc(l.id)}. <a href="https://www.areteandco.com/legal.html#listings">Material information</a></p>
         </article>
         <aside class="agent">
           <span class="eyebrow">Your Arete &amp; Co agent</span>
