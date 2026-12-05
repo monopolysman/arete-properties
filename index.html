@@ -4,14 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://uk-crm.cdns.rexsoftware.com https://maps.googleapis.com; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://uk-crm.cdns.rexsoftware.com; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Arete &amp; Co</title>
 <link rel="icon" href="logo.png">
 <script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.location.href}catch(e){}}</script>
-<style>html,body{margin:0;padding:0}img{max-width:100%}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/outfit-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/outfit-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format("woff2")}
+html,body{margin:0;padding:0}img{max-width:100%}</style>
 <style>
 /* Layout: burgundy masthead with the wordmark, then a calm ivory catalogue; one property opens as a full page with gallery, facts and the agent's details. */
 /* Single brand look taken from the official logo: burgundy #401B22, ampersand beige #C2B8A3, white letters. */
@@ -137,6 +144,9 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
 .voyage dd { margin: 0; font-weight: 500; }
 .cta-row { display: flex; gap: 12px; flex-wrap: wrap; padding-block: 8px 64px; }
 .cta-row .btn { display: inline-block; }
+.rentnote { display: grid; gap: 6px; background: var(--paper); border-left: 1px solid var(--teal); padding: 16px 18px; margin: 18px 0; font-size: 14px; color: var(--muted); max-width: 66ch; }
+.rentnote b { font-family: var(--display); font-size: 20px; font-weight: 600; color: var(--ink); }
+.rentnote a { color: var(--teal); }
 @media (prefers-reduced-motion: reduce) { .card .ph img { transition: none; } }
 </style>
 
@@ -161,6 +171,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
   <div class="wrap">
     <span>Arete &amp; Co · Office 3, 51 South Audley Street, Mayfair, London</span>
     <span>WhatsApp +44 7888 868473 · ae@areteandco.com</span>
+    <span style="flex-basis:100%;font-size:12px;opacity:.85">Arete &amp; Co is a trading name of Arete RE London Limited, registered in England and Wales, company number 17017938. Registered office: 51 South Audley Street, Mayfair, London W1K 2AA. <a href="https://www.areteandco.com/legal.html" style="color:inherit">Legal and fees</a> · <a href="https://www.areteandco.com/legal.html#tenant-fees" style="color:inherit">Tenant fees</a> · <a href="https://www.areteandco.com/legal.html#privacy" style="color:inherit">Privacy</a> · <a href="https://www.areteandco.com/legal.html#complaints" style="color:inherit">Complaints</a></span>
   </div>
 </footer>
 
@@ -328,7 +339,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
         <div><b>${all.length}</b><span>completed sales and lettings</span></div>
         <div><b>£${Math.round(ldnSales / 1e6)}m</b><span>of London homes sold</span></div>
         <div><b>£18m</b><span>largest single sale, Eaton Terrace</span></div>
-        <div><b>Twice</b><span>shortlisted, Spear's property broker of the year</span></div>
+        <div><b>Twice</b><span>shortlisted, Spear's 500 Property Broker of the Year</span></div>
       </div>
       ${TRACK.map(([g, rows]) => `<section class="tr-group"><h2>${esc(g)}</h2><ul class="tr-list">${rows.map(([w, a, p]) => `<li><span class="where"><b>${esc(w)}</b><span>${esc(a)}</span></span><span class="amt">${esc(p)}</span></li>`).join("")}</ul></section>`).join("")}
       <section class="tr-group"><h2>Career</h2><div class="career">
@@ -378,6 +389,19 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     </section>`;
   }
 
+  function rentNote(l) {
+    if (l.kind !== "rent") return "";
+    const m = String(l.price).match(/£\s*([\d,]+)/); if (!m) return "";
+    const amt = Number(m[1].replace(/,/g, "")), per = (l.per || "").toLowerCase();
+    const wk = per.startsWith("week") ? amt : (amt * 12) / 52, yr = wk * 52;
+    const weeks = yr >= 50000 ? 6 : 5;
+    return `<div class="rentnote"><b>Renting this home</b>
+      <span>The advertised rent is the rent asked. In line with the Renters' Rights Act we do not accept offers above it.</span>
+      <span>Tenancy deposit: no more than ${weeks} weeks' rent (${money(wk * weeks)}), protected in a government-approved scheme.</span>
+      <span>Holding deposit: no more than one week's rent (${money(wk)}).</span>
+      <span>No tenant fees apart from the payments permitted by the Tenant Fees Act 2019. <a href="https://www.areteandco.com/legal.html#tenant-fees">See tenant fees</a>.</span></div>`;
+  }
+
   function detailView(l) {
     const fb = facts(l);
     const paras = (l.body || "").split(/\n{1,}/).map((p) => p.trim()).filter(Boolean);
@@ -402,7 +426,8 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
             ${paras.map((p) => `<p>${esc(p)}</p>`).join("")}
             ${l.features && l.features.length ? `<ul class="features">${l.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
           </div>
-          <p class="small">Particulars are a guide only and do not form part of any offer or contract. Arete &amp; Co ref ${esc(l.id)}.</p>
+          ${rentNote(l)}
+          <p class="small">Particulars are a guide only and do not form part of any offer or contract. Arete &amp; Co ref ${esc(l.id)}. <a href="https://www.areteandco.com/legal.html#listings">Material information</a></p>
         </article>
         <aside class="agent">
           <span class="eyebrow">Your Arete &amp; Co agent</span>
