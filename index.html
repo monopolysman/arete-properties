@@ -266,8 +266,9 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
 
   function selectionView() {
     const items = sel.ids.map((id) => DATA.find((x) => x.id === id)).filter(Boolean);
+    const pending = sel.ids.filter((id) => /^\d+$/.test(id) && !DATA.some((x) => x.id === id));
     const market = marketMatches(sel.crit);
-    if (!items.length && !market.length) return landing();
+    if (!items.length && !market.length) return pending.length ? preparing(pending) : landing();
     app.innerHTML = `
       <section class="intro">
         <span class="eyebrow">Arete &amp; Co</span>
@@ -275,6 +276,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
         <p class="lede">Chosen by Arete &amp; Co for your brief. Open any home for photographs and full details, or arrange a viewing on WhatsApp.</p>
       </section>
       ${items.length ? `<div class="grid">${items.map(card).join("")}</div>` : ""}
+      ${pending.length ? `<p class="caveat">${pending.length === 1 ? "One further home in your selection is" : `${pending.length} further homes in your selection are`} being prepared and will appear here shortly. <a href="${waLink(`Hello Arete & Co, please send me the details of ref ${pending.join(", ")}.`)}" target="_blank" rel="noopener">Request the details now</a>.</p>` : ""}
       ${market.length ? `<section class="market-head"><span class="eyebrow">Your Arete &amp; Co buying search</span>
         <h2>Also on the market</h2>
         <p class="lede">Further homes that match your brief, found by our buying search across the London market.</p></section>
@@ -388,6 +390,18 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     window.scrollTo(0, 0);
   }
 
+  // A home or selection whose details have not reached the page yet (added to Rex moments ago).
+  function preparing(ids) {
+    const refs = ids.join(", ");
+    app.innerHTML = `<section class="landing">
+      <span class="eyebrow">Arete &amp; Co</span>
+      <h1>${ids.length > 1 ? "Your selection is being prepared" : "This home is being prepared"}</h1>
+      <p class="lede">We are just finishing the photographs and particulars. Please check back shortly, or message us and we will send everything to you directly.</p>
+      <a class="btn" style="justify-self:start" href="${waLink(`Hello Arete & Co, please send me the details of ref ${refs}.`)}" target="_blank" rel="noopener">Request the details on WhatsApp</a>
+    </section>`;
+    window.scrollTo(0, 0);
+  }
+
   function landing() {
     app.innerHTML = `<section class="landing">
       <span class="eyebrow">Arete &amp; Co</span>
@@ -466,6 +480,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
       const l = DATA.find((x) => x.id === h.slice(2));
       // A single home is only opened from its own link or from the buyer's selection.
       if (l && (!sel || sel.ids.includes(l.id) || true)) return detailView(l);
+      if (/^\d+$/.test(h.slice(2))) { sel = null; return preparing([h.slice(2)]); }
     }
     sel = null;
     landing(); // never show the full catalogue
@@ -473,7 +488,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
 
   window.addEventListener("hashchange", render);
   Promise.all([
-    fetch("listings.json").then((r) => r.json()),
+    fetch("listings.json", { cache: "no-cache" }).then((r) => r.json()),
     fetch("market.json").then((r) => (r.ok ? r.json() : [])).catch(() => []),
   ]).then(([d, m]) => { DATA = d; MARKET = m; render(); })
     .catch(() => { app.innerHTML = `<p class="empty">Please message Arete &amp; Co on WhatsApp at +44 7888 868473.</p>`; });
