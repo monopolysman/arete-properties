@@ -94,6 +94,10 @@ h1 { font-family: var(--display); font-weight: 500; font-size: clamp(32px, 5vw, 
 .factbar span { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .copy p { margin: 0 0 14px; max-width: 66ch; }
 .features { columns: 2 220px; padding-left: 18px; color: var(--muted); }
+.plans { margin: 22px 0; display: grid; gap: 12px; max-width: 66ch; }
+.plans b { font-family: var(--display); font-size: 20px; font-weight: 600; }
+.plans a { display: block; background: #fff; border: 1px solid var(--chip); }
+.plans img { display: block; width: 100%; height: auto; }
 aside.agent { background: var(--paper); border: 1px solid var(--line); border-top: 1px solid var(--teal); padding: 24px; display: grid; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); }
 aside.agent h3 { margin: 0; font-family: var(--display); font-size: 24px; font-weight: 600; }
 .btn { display: block; text-align: center; background: var(--burgundy); color: var(--cream); text-decoration: none; padding: 13px 16px; font-weight: 600; letter-spacing: 0.02em; }
@@ -432,6 +436,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
             ${paras.map((p) => `<p>${esc(p)}</p>`).join("")}
             ${l.features && l.features.length ? `<ul class="features">${l.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
           </div>
+          ${l.plans && l.plans.length ? `<div class="plans"><b>Floorplan${l.plans.length > 1 ? "s" : ""}</b>${l.plans.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(addr(l))}, floorplan ${i + 1}" loading="lazy"></a>`).join("")}</div>` : ""}
           ${rentNote(l)}
           <p class="small">Council tax band: ${l.ctax ? esc(l.ctax) + " (Valuation Office Agency)" : "available on request"}. Particulars are a guide only and do not form part of any offer or contract. Arete &amp; Co ref ${esc(l.id)}. <a href="https://www.areteandco.com/legal.html#listings">Material information</a></p>
         </article>
