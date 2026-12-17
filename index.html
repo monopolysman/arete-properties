@@ -6,7 +6,17 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://uk-crm.cdns.rexsoftware.com; connect-src 'self' https://plausible.io; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
-<title>Arete &amp; Co</title>
+<title>Your property selection | Arete &amp; Co</title>
+<meta name="description" content="A private selection of homes, chosen for you by Arete &amp; Co, Mayfair.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arete &amp; Co">
+<meta property="og:title" content="Your property selection from Arete &amp; Co">
+<meta property="og:description" content="A private selection of homes, chosen for you. Photographs, floorplans and viewings on WhatsApp.">
+<meta property="og:url" content="https://properties.areteandco.com/">
+<meta property="og:image" content="https://properties.areteandco.com/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -343,7 +353,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
     app.innerHTML = `
       <section class="tr-head">
         <span class="eyebrow">Track record</span>
-        <h1>Alex Evagora, Founder and Principal</h1>
+        <h1>Alex Evagora, Founder</h1>
         <p class="lede">More than twelve years advising private clients on prime homes in London, Dubai and Abu Dhabi, from CBRE Residential to leading the private offices of DDRE Global and Driven Properties, and now Arete &amp; Co.</p>
       </section>
       <div class="tr-figs">
@@ -354,7 +364,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 8px 24p
       </div>
       ${TRACK.map(([g, rows]) => `<section class="tr-group"><h2>${esc(g)}</h2><ul class="tr-list">${rows.map(([w, a, p]) => `<li><span class="where"><b>${esc(w)}</b><span>${esc(a)}</span></span><span class="amt">${esc(p)}</span></li>`).join("")}</ul></section>`).join("")}
       <section class="tr-group"><h2>Career</h2><div class="career">
-        <div><b>Arete &amp; Co</b><span>Founder and Principal, Mayfair</span></div>
+        <div><b>Arete &amp; Co</b><span>Founder, Mayfair</span></div>
         <div><b>Driven Properties, Dubai</b><span>Head of Private Office</span></div>
         <div><b>DDRE Global</b><span>Head of Private Office</span></div>
         <div><b>CBRE Residential</b><span>Prime London residential</span></div>
